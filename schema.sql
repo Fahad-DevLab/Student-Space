@@ -1,0 +1,23 @@
+CREATE DATABASE userspace DEFAULT CHARACTER SET = 'utf8mb4';
+
+USE userspace;
+
+CREATE TABLE User (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user VARCHAR(30) NOT NULL,
+  password VARCHAR(80) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Student (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  id_user INT NOT NULL,
+  nom VARCHAR(30) NOT NULL,
+  prenom VARCHAR(30) NOT NULL,
+  email VARCHAR(60) NOT NULL,
+  age int NULL,
+   gender ENUM('male', 'female') NULL,
+  profile_picture VARCHAR(255) DEFAULT 'default_avatar.png',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+);
+ 
